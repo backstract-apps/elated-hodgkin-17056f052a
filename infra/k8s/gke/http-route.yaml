@@ -1,0 +1,22 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: elated-hodgkin-17056f052a-route
+  namespace: apps-prod
+spec:
+  parentRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: lcnc-gateway
+      namespace: default
+      sectionName: https
+  hostnames:
+    - "cc1fbde45ead-in-south-02.mayson.dev"
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /eu-central-1-backstractelb-4d0fbb-coll-60a83200de394a1e853c074762fa7433
+      backendRefs:
+        - name: elated-hodgkin-17056f052a-srv
+          port: 80

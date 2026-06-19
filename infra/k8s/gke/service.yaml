@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: elated-hodgkin-17056f052a-srv
+  namespace: apps-prod
+spec:
+  selector:
+    app: elated-hodgkin-17056f052a
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: NodePort

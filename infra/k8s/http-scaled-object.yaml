@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: elated-hodgkin-17056f052a-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /eu-central-1-backstractelb-4d0fbb-coll-60a83200de394a1e853c074762fa7433/ # e.g. /infallible-naveen-... elated-hodgkin-17056f052a/
+  scaleTargetRef:
+    name: elated-hodgkin-17056f052a-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: elated-hodgkin-17056f052a-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
